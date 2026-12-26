@@ -10,7 +10,7 @@ NUMBER_COLUMNS = ("age", "income", "employment_years")
 
 
 def to_numbers(df: pd.DataFrame) -> pd.DataFrame:
-    """Text in a number column becomes missing."""
+    """Text in a number column ("forty", "52,300", "unknown") becomes missing."""
     out = df.copy()
     for col in NUMBER_COLUMNS:
         out[col] = pd.to_numeric(out[col], errors="coerce")
@@ -41,7 +41,7 @@ def fill_missing(df: pd.DataFrame) -> pd.DataFrame:
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Full cleaning step used by training, the Airflow DAG and CI."""
-    return fill_missing(drop_invalid_rows(normalise_region(to_numbers(df))))
+    return fill_missing(drop_invalid_rows(normalise_region(df)))
 
 
 def main() -> None:
