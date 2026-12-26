@@ -9,11 +9,7 @@ def risk_band(score, notes=None):
         value = float(raw)
     except ValueError:
         return "invalid"
-    notes.append(
-        "score "
-        + str(value)
-        + " checked"
-    )
+    notes.append("score " + str(value) + " checked")
     if value >= 750:
         return "low"
     elif value >= 690:
